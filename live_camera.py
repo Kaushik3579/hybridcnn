@@ -4,11 +4,11 @@ import torchvision.transforms as transforms
 from model import SimpleCNNDetector
 
 # -------- CONFIG --------
-CLASS_NAMES = ["vehicle", "pedestrian", "traffic_sign", "background"]
+CLASS_NAMES = ["background", "pedestrian", "traffic_sign", "vehicle"]
 
 WINDOW_SIZE = 128
 STEP_SIZE = 128                 # bigger step = faster
-CONFIDENCE_THRESHOLD = 0.75
+CONFIDENCE_THRESHOLD = 0.6
 NMS_THRESHOLD = 0.4
 FRAME_WIDTH = 640               # downscale frame
 # ------------------------
@@ -127,6 +127,7 @@ def main():
                 confs, preds = torch.max(probs, dim=1)
 
             for (x, y), conf, pred in zip(positions, confs, preds):
+                print(pred.item(), CLASS_NAMES[pred.item()], conf.item())
                 label = CLASS_NAMES[pred.item()]
                 if label != "background" and conf.item() > CONFIDENCE_THRESHOLD:
                     boxes.append([x, y, x + WINDOW_SIZE, y + WINDOW_SIZE])
